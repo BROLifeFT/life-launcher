@@ -1,0 +1,28 @@
+{
+  "links": [
+    {
+      "id": "site",
+      "title": "Telegram канал",
+      "url": "https://t.me/mcBrawlTime",
+      "icon": "🌐"
+    },
+    {
+      "id": "discord",
+      "title": "Discord сервер",
+      "url": "https://discord.gg/EaxF3SyXs6",
+      "icon": "💬"
+    },
+    {
+      "id": "youtube",
+      "title": "YouTube канал",
+      "url": "https://youtube.com/@bro-life?si=_3ExQc1xtW9YlHtS",
+      "icon": "◌"
+    },
+    {
+      "id": "support",
+      "title": "Поддержка",
+      "url": "https://example.com/support",
+      "icon": "🛟"
+    }
+  ]
+}

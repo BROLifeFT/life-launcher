@@ -1,0 +1,31 @@
+const { contextBridge, ipcRenderer } = require("electron");
+
+contextBridge.exposeInMainWorld("api", {
+  minimize: () => ipcRenderer.send("minimize"),
+  maximize: () => ipcRenderer.send("maximize"),
+  close: () => ipcRenderer.send("close"),
+  launchGame: (data) => ipcRenderer.send("launch", data),
+  getGameDir: () => ipcRenderer.invoke("get-game-dir"),
+  getSettings: () => ipcRenderer.invoke("get-settings"),
+  saveSettings: (values) => ipcRenderer.invoke("save-settings", values),
+  getLoaderCache: () => ipcRenderer.invoke("get-loader-cache"),
+  getVersionManifest: (forceRefresh = false) => ipcRenderer.invoke("get-version-manifest", forceRefresh),
+  checkForLauncherUpdates: () => ipcRenderer.invoke("check-launcher-updates"),
+  openGameDir: () => ipcRenderer.invoke("open-game-dir"),
+  openModsDir: () => ipcRenderer.invoke("open-mods-dir"),
+  chooseBackground: () => ipcRenderer.invoke("choose-background"),
+  chooseAvatar: () => ipcRenderer.invoke("choose-avatar"),
+  listInstalledVersions: () => ipcRenderer.invoke("list-installed-versions"),
+  getPlayerAccess: () => ipcRenderer.invoke("get-player-access"),
+  getUsefulLinks: () => ipcRenderer.invoke("get-useful-links"),
+  openExternalLink: (url) => ipcRenderer.invoke("open-external-link", url),
+  chooseModJar: () => ipcRenderer.invoke("choose-mod-jar"),
+  listMods: () => ipcRenderer.invoke("list-mods"),
+  deleteMod: (modName) => ipcRenderer.invoke("delete-mod", modName),
+  listOfflineServers: () => ipcRenderer.invoke("list-offline-servers"),
+  addOfflineServer: (server) => ipcRenderer.invoke("add-offline-server", server),
+  deleteOfflineServer: (ip) => ipcRenderer.invoke("delete-offline-server", ip),
+  onLog: (callback) => ipcRenderer.on("log", (_, data) => callback(data)),
+  onLaunchState: (callback) => ipcRenderer.on("launch-state", (_, data) => callback(data)),
+  onLaunchProgress: (callback) => ipcRenderer.on("launch-progress", (_, data) => callback(data))
+});

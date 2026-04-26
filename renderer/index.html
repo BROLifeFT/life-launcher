@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>LifeLauncher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="sidebar-top">
+        <div class="logo">
+          <img src="../assets/icons/launcher.png" alt="logo" />
+          <div class="logo-text"><b>LifeLauncher</b><span>Твой мир. Твои правила.</span></div>
+        </div>
+        <nav class="menu">
+          <button class="menu-item active" data-page="home"><span class="menu-icon">⌂</span><span>Главная</span></button>
+          <button class="menu-item" data-page="news"><span class="menu-icon">☰</span><span>Новости</span></button>
+          <button class="menu-item" data-page="installed"><span class="menu-icon">▣</span><span>Установленные версии</span></button>
+          <button class="menu-item" data-page="mods"><span class="menu-icon">✦</span><span>Моды</span></button>
+          <button class="menu-item" data-page="profile"><span class="menu-icon">👤</span><span>Профиль</span></button>
+          <button class="menu-item" data-page="settings"><span class="menu-icon">⚙</span><span>Настройки</span></button>
+        </nav>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="profile">
+          <div class="avatar-frame avatar-frame-none" id="sidebarAvatarFrame"><canvas class="avatar-particles" data-particle-canvas="sidebar"></canvas><img id="sidebarAvatar" src="../assets/icons/steave.jpeg" /></div>
+          <div><div class="profile-name" id="currentUser">Steve</div><div class="profile-status">Оффлайн</div></div>
+        </div>
+        <div class="sidebar-socials"><button type="button" title="Сайт">◉</button><button type="button" title="Discord">◎</button><button type="button" title="VK">◌</button></div>
+        <div class="sidebar-version">LifeLauncher 1.0.0</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="window"><div class="window-btn" onclick="api.minimize()">—</div><div class="window-btn" onclick="api.maximize()">▢</div><div class="window-btn close" onclick="api.close()">✕</div></div>
+
+      <section class="page-section active" id="page-home">
+        <section class="banner" id="banner">
+          <div class="banner-overlay"></div><button class="change-bg" id="changeBgBtn" type="button">Сменить фон</button>
+          <div class="banner-content"><h1>Добро пожаловать!</h1><p>Выбери версию, введи ник и отправляйся в приключение!</p></div>
+        </section>
+        <section class="dashboard">
+          <div class="versions card">
+            <div class="card-title">Версия игры</div>
+            <div class="versions-toolbar"><input id="search" placeholder="Поиск версии..." /><select id="sort"><option value="date">Сортировка: По дате</option><option value="name">Сортировка: По имени</option></select><button class="refresh-btn" id="refreshBtn" type="button">↻</button></div>
+            <div id="versionsList" class="versions-list"></div><button class="show-more-btn" id="showMoreBtn" type="button">Показать ещё</button>
+          </div>
+          <div class="settings card">
+            <div class="field"><label>Никнейм</label><div class="input-with-icon"><input id="username" /><span class="field-icon">👤</span></div></div>
+            <div class="field"><label>Память (RAM)</label><div class="ram-head"><span id="ramValue">4096 MB</span></div><input id="ram" type="range" min="1024" max="8192" step="256" /><div class="ram-scale"><span>1024 MB</span><span>8192 MB</span></div></div>
+            <div class="field"><label>Режим запуска</label><div class="custom-select" id="modeSelect"><button type="button" class="custom-select-trigger" id="modeTrigger"><div class="mode-trigger-left"><img id="modeTriggerIcon" src="../assets/icons/vanilla.png" alt="mode" /><span id="modeTriggerText">Обычный (Vanilla)</span></div><span class="custom-select-arrow">⌄</span></button><div class="custom-select-menu" id="modeMenu">
+              <button type="button" class="custom-select-option active" data-value="vanilla"><div class="mode-option-left"><img src="../assets/icons/vanilla.png" alt="vanilla" /><span>Обычный (Vanilla)</span></div></button>
+              <button type="button" class="custom-select-option" data-value="forge"><div class="mode-option-left"><img src="../assets/icons/forge.png" alt="forge" /><span>Forge</span></div></button>
+              <button type="button" class="custom-select-option" data-value="fabric"><div class="mode-option-left"><img src="../assets/icons/fabric.png" alt="fabric" /><span>Fabric</span></div></button>
+                            <button type="button" class="custom-select-option" data-value="optifine"><div class="mode-option-left"><img src="../assets/icons/optifine.png" alt="optifine" /><span>OptiFine</span></div></button>
+              <button type="button" class="custom-select-option" data-value="forgeoptifine"><div class="mode-option-left"><img src="../assets/icons/forgeoptifine.png" alt="forgeoptifine" /><span>Forge + OptiFine</span></div></button>
+            </div></div></div>
+            <div class="field"><label>Доп. параметры JVM</label><input id="jvm" value="-XX:+UnlockExperimentalVMOptions" /></div>
+            <div class="switch-row"><span>Автообновление клиента</span><button class="switch active" id="autoUpdateSwitch" type="button"></button></div>
+            <div class="switch-row"><span>Показать консоль после запуска</span><button class="switch active" id="consoleSwitch" type="button"></button></div>
+            <div class="launch-row"><button id="launch" class="launch-btn" type="button"><span class="launch-icon">▶</span><span>Запустить игру</span></button><button class="launch-extra-btn" id="openGameDirBtn" type="button">⌄</button></div>
+            <div class="progress"><div class="progress-bar"></div></div>
+          </div>
+          <div class="right-column">
+            <div class="card side-card"><div class="side-title">Статус</div><div class="status-ok"><span class="status-dot"></span><span>Все системы работают</span></div></div>
+            <div class="card side-card"><div class="side-head"><div class="side-title">Новости</div><button class="see-all-btn" id="seeNewsBtn" type="button">Смотреть все</button></div><div class="news-box"><span class="tag purple">Обновление</span><div class="news-text">Добавлены рамки аватарки</div><div class="news-time">Сегодня</div></div><div class="news-box"><span class="tag green-bg">Важно</span><div class="news-text">ADMIN-рамка доступна только администраторам</div><div class="news-time">Сегодня</div></div></div>
+            <div class="card side-card links-card"><div class="side-title">Полезные ссылки</div><div id="usefulLinksList" class="useful-links-list"><div class="info-box">Загрузка ссылок...</div></div></div>
+          </div>
+        </section>
+      </section>
+
+      <section class="page-section" id="page-news"><div class="card page-card"><h2>Новости</h2><div class="news-grid"><div class="news-box"><span class="tag purple">Обновление</span><div class="news-text">Добавлены рамки для аватарки: Изумруд, Магия, Золото и ADMIN.</div><div class="news-time">Сегодня</div></div></div></div></section>
+      <section class="page-section" id="page-installed"><div class="card page-card"><div class="page-head"><h2>Установленные версии</h2><button class="back-btn" id="refreshInstalledBtn" type="button">Обновить</button></div><div id="installedList" class="versions-page-list"></div></div></section>
+      <section class="page-section" id="page-mods"><div class="card page-card"><div class="page-head"><h2>Моды</h2><div class="settings-actions"><button class="back-btn" id="installModBtn" type="button">Установить .jar мод</button><button class="back-btn" id="openModsBtn" type="button">Открыть папку mods</button><button class="back-btn" id="refreshModsBtn" type="button">Обновить</button></div></div><p class="muted-text">Выбирай `.jar` файл мода — лаунчер скопирует его в папку mods.</p><div class="info-box" id="modsPathBox">Папка mods будет показана после открытия раздела.</div><div id="modsList" class="versions-page-list mods-list"></div></div></section>
+      <section class="page-section" id="page-profile"><div class="card page-card"><h2>Профиль</h2><p class="muted-text">Здесь можно изменить никнейм, аватар и рамку профиля.</p><div class="info-box role-box" id="roleInfoBox">Проверка роли...</div><div class="profile-editor"><div class="avatar-frame avatar-frame-none big" id="profileAvatarFrame"><canvas class="avatar-particles" data-particle-canvas="profile"></canvas><img id="profilePreview" src="../assets/icons/steave.jpeg" alt="avatar" /></div><div class="profile-editor-info"><div class="field"><label>Никнейм</label><input id="profileUsername" placeholder="Steve" /></div><div class="settings-actions"><button class="back-btn" id="changeAvatarBtn" type="button">Сменить аватар</button><button class="back-btn" id="resetAvatarBtn" type="button">Сбросить аватар</button></div><div class="field" style="margin-top:16px"><label>Рамка аватарки</label><div class="frame-category-tabs"><button class="frame-tab-btn active" type="button" data-frame-tab="common">Обычные</button><button class="frame-tab-btn" type="button" data-frame-tab="achievements">За достижения</button><button class="frame-tab-btn" type="button" data-frame-tab="admin">ADMIN</button></div><div class="avatar-frame-list frame-sections"><div class="frame-section active" data-frame-section="common"><button class="avatar-frame-choice active" data-frame="none">Нет</button><button class="avatar-frame-choice" data-frame="emerald">Изумруд</button><button class="avatar-frame-choice" data-frame="purple">Магия</button><button class="avatar-frame-choice" data-frame="gold">Золото</button></div><div class="frame-section" data-frame-section="achievements"><button class="avatar-frame-choice achievement-frame-choice" data-frame="ach-spark">Искра</button><button class="avatar-frame-choice achievement-frame-choice" data-frame="ach-modder">Моддер</button><button class="avatar-frame-choice achievement-frame-choice" data-frame="ach-voyager">Путешественник</button><button class="avatar-frame-choice achievement-frame-choice" data-frame="ach-guardian">Хранитель</button><button class="avatar-frame-choice achievement-frame-choice" data-frame="ach-collector">Коллекционер</button><button class="avatar-frame-choice achievement-frame-choice" data-frame="ach-builder">Строитель</button><button class="avatar-frame-choice achievement-frame-choice" data-frame="ach-veteran">Ветеран</button><button class="avatar-frame-choice achievement-frame-choice" data-frame="ach-night">Ночная тень</button></div><div class="frame-section" data-frame-section="admin"><button class="avatar-frame-choice admin-frame-choice mega-frame-choice" data-frame="mega-supercell">Neon Storm</button><button class="avatar-frame-choice admin-frame-choice" data-frame="admin-crown">Корона</button><button class="avatar-frame-choice admin-frame-choice" data-frame="admin-crystal">Кристалл</button><button class="avatar-frame-choice admin-frame-choice" data-frame="admin-blade">Blade</button><button class="avatar-frame-choice admin-frame-choice" data-frame="admin-prism">Prism</button><button class="avatar-frame-choice admin-frame-choice" data-frame="admin-void">Void</button><button class="avatar-frame-choice admin-frame-choice" data-frame="admin-eye">Eye</button><button class="avatar-frame-choice admin-frame-choice" data-frame="admin-frost">Frost</button></div></div><button class="back-btn frame-guide-btn" id="frameGuideBtn" type="button">Как получить рамки?</button></div></div></div></div></section>
+      <section class="page-section" id="page-settings"><div class="card page-card"><h2>Настройки</h2><p class="muted-text">Основные настройки находятся на главной странице справа. Здесь добавлены быстрые действия.</p><div class="settings-actions"><button class="back-btn" id="openRootBtn" type="button">Открыть папку лаунчера</button><button class="back-btn" id="resetBgBtn" type="button">Сбросить фон</button></div></div></section>
+
+      <section class="console card"><div class="console-head"><h4>Консоль</h4><div class="console-actions"><button id="clearConsole" type="button">Очистить</button><button id="copyConsole" type="button">Копировать</button></div></div><div id="consoleLog" class="console-log"></div></section>
+    </main>
+  </div>
+
+  <div class="frame-guide-modal" id="frameGuideModal">
+    <div class="frame-guide-card">
+      <div class="frame-guide-head"><h3>Как получить рамки</h3><button id="frameGuideClose" type="button">✕</button></div>
+      <div class="frame-guide-list" id="frameGuideList"></div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
